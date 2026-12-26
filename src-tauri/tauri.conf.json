@@ -12,9 +12,12 @@
   "app": {
     "windows": [
       {
-        "title": "midi-piano",
-        "width": 800,
-        "height": 600
+        "title": "MIDI Piano",
+        "width": 1720,
+        "height": 1280,
+        "resizable": true,
+        "minWidth": 800,
+        "minHeight": 600
       }
     ],
     "security": {
