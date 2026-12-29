@@ -1,10 +1,13 @@
-function Toolbar() {
+interface ToolbarProps {
+    onOpenPdf: () => void;
+}
+
+function Toolbar({ onOpenPdf }: ToolbarProps) {
     return (
         <header className="toolbar">
-            <button onClick={() => console.log("TET")}>
-                TEST
-            </button>
+            <button onClick={onOpenPdf}>Open PDF</button>
 
+            <button>Test</button>
             <select defaultValue="">
                 <option value="" disabled>
                     MIDI Port: None

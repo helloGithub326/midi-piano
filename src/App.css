@@ -51,7 +51,7 @@
 }
 
 .piano-dock {
-    height: 200px;
+    height: 170px;
     flex-shrink: 0;
     background-color: #1c1c20;
     border-top: 1px solid #323238;
@@ -59,16 +59,206 @@
     flex-direction: column;
     padding: 8px 16px 12px;
     gap: 8px;
+    position: relative;
+    user-select: none;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
-.piano-keys-placeholder {
+.piano-keys {
+    width: max-content;
+    position: relative;
     flex: 1;
-    background-color: #27272a;
-    border: 1px dashed #52525b;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    background-color: #141417;
     border-radius: 6px;
+    padding: 0 0 6px;
+}
+
+.piano-key-white {
+    width: 36px;
+    height: 100%;
+    flex-shrink: 0;
+    background-color: #f4f4f5;
+    color: #52525b;
+    border: 1px solid #27272a;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 8px;
+    font-size: 11px;
+    cursor: pointer;
+    z-index: 1;
+    transition: background-color 0.05s ease;
+}
+
+.piano-key-white:hover {
+    background-color: #e4e4e7;
+}
+
+.piano-key-white.pressed {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.piano-key-black {
+    width: 24px;
+    height: 62%;
+    transform: translateX(-50%);
+    flex-shrink: 0;
+    background-color: #18181b;
+    color: #a1a1aa;
+    border: 1px solid #09090b;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 6px;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 2;
+    transition: background-color 0.05s ease;
+    position: absolute;
+    top: 0;
+}
+
+.piano-key-black:hover {
+    background-color: #27272a;
+}
+
+.piano-key-black.pressed {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.pdf-viewer {
+    display: flex;
+    flex-direction: column;
+    flex: 0.7;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-right: 1px solid #323238;
+}
+
+.pdf-toolbar {
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 16px;
+    background-color: #202024;
+    border-bottom: 1px solid #323238;
+    color: #f4f4f5;
+    font-size: 12px;
+}
+
+.pdf-toolbar-group:first-child {
+    justify-self: start;
+}
+
+.pdf-toolbar-group:nth-child(2) {
+    justify-self: center;
+}
+
+.pdf-toolbar-group:last-child {
+    justify-self: end;
+}
+
+.pdf-toolbar-group {
     display: flex;
     align-items: center;
-    justify-content: center;
-    color: #71717a;
-    font-size: 13px;
+    gap: 6px;
+    background-color: transparent;
+}
+
+.pdf-toolbar button {
+    background-color: #2c2c32;
+    color: #f4f4f5;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pdf-toolbar button:hover:not(:disabled) {
+    background-color: #3a3a42;
+}
+
+.pdf-toolbar button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pdf-toolbar button.active {
+    background-color: #3f3f46;
+    border-color: #71717a;
+}
+
+.pdf-toolbar input {
+    background-color: #2c2c32;
+    color: #f4f4f5;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    width: 52px;
+    padding: 4px 6px;
+    font-size: 12px;
+    text-align: center;
+    cursor: text;
+}
+
+.pdf-toolbar input:focus {
+    outline: none;
+    border-color: #71717a;
+}
+
+.pdf-toolbar button svg {
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    display: block;
+}
+
+.pdf-page-total,
+.pdf-zoom-label {
+    color: #a1a1aa;
+    font-size: 12px;
+    min-width: 52px;
+    text-align: center;
+    background-color: transparent;
+}
+
+.pdf-canvas-container {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background-color: #18181b;
+}
+
+.pdf-page-row {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+.pdf-canvas {
+    flex-shrink: 0;
+    border-radius: 4px;
 }
